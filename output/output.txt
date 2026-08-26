@@ -1,0 +1,118 @@
+D:\Python\python.exe D:\DFS练习\Translator.py
+optimization model '': (model_fingerprint: 0x42cff7c5bb2ca9f0)
+#Variables: 1'053 (#bools: 204 #ints: 36 in objective) (1'015 primary variables)
+  - 985 Booleans in [0,1]
+  - 2 in [-100,2000]
+  - 2 in [-50,500]
+  - 2 in [-50,1000]
+  - 2 in [0,20]
+  - 4 in [0,30]
+  - 2 in [0,45]
+  - 2 in [0,60]
+  - 4 in [0,75]
+  - 3 in [0,100]
+  - 2 in [0,120]
+  - 7 in [0,200]
+  - 2 in [0,500]
+  - 4 in [0,1000]
+  - 10 in [0,2000]
+  - 2 in [0,2125]
+  - 8 in [0,5000]
+  - 2 in [0,10000]
+  - 4 in [0,50000000]
+  - 2 in [690,2125]
+  - 2 in [10000,10131]
+#kAtMostOne: 110 (#literals: 962)
+#kExactlyOne: 2 (#literals: 10)
+#kIntDiv: 6
+#kIntProd: 25
+#kLinMax: 2 (#expressions: 4)
+#kLinear1: 66 (#enforced: 66)
+#kLinear2: 26 (#enforced: 12)
+#kLinear3: 2
+#kLinearN: 54 (#enforced: 40) (#terms: 2'492)
+模型约束已导出到 arknights_model_constraints.txt
+OPTIMAL
+=== 【主班最优解】求解成功 ===
+全局总效率: 1690% | 全局总容量: 245
+------------------------------
+房间: trade_rooms_0
+当前效率: 279% | 订单容量: 10
+入驻干员: Exusiai, Lemuen, Proviso
+------------------------------
+房间: trade_rooms_1
+当前效率: 232% | 订单容量: 14
+入驻干员: Shamare, Paprika, Tequila
+------------------------------
+房间: manufacture_gold_0
+当前效率: 206% | 订单容量: 54
+入驻干员: Aroma, Gravel, Spot
+------------------------------
+房间: manufacture_gold_1
+当前效率: 230% | 订单容量: 59
+入驻干员: PureStream, Weedy, Снегурочка
+------------------------------
+房间: manufacture_exp_0
+当前效率: 190% | 订单容量: 54
+入驻干员: Vigna, Jassica, Conviction
+------------------------------
+房间: manufacture_exp_1
+当前效率: 190% | 订单容量: 54
+入驻干员: Mechanist, Vanilla, Frostleaf
+------------------------------
+房间: electric_room_0
+当前效率: 123% | 订单容量: 0
+入驻干员: GreyyTheLightningbearer
+------------------------------
+房间: electric_room_1
+当前效率: 120% | 订单容量: 0
+入驻干员: BlazeTheIgnitingSpark
+------------------------------
+房间: electric_room_2
+当前效率: 120% | 订单容量: 0
+入驻干员: Greyy
+------------------------------
+
+正在计算不含主班干员的最优换班方案...
+
+=== 【换班次优解】求解成功 ===
+全局总效率: 1438% | 全局总容量: 248
+------------------------------
+房间: trade_rooms_0
+当前效率: 190% | 订单容量: 10
+入驻干员: Gumi, Yato, Ambriel
+------------------------------
+房间: trade_rooms_1
+当前效率: 195% | 订单容量: 14
+入驻干员: Lappland, Texas, Matoimaru
+------------------------------
+房间: manufacture_gold_0
+当前效率: 186% | 订单容量: 82
+入驻干员: Cuora, Narantuya, Vermail
+------------------------------
+房间: manufacture_gold_1
+当前效率: 175% | 订单容量: 54
+入驻干员: Haze, Almond, Figurino
+------------------------------
+房间: manufacture_exp_0
+当前效率: 168% | 订单容量: 34
+入驻干员: Kroos, Wulfenite, Popukar
+------------------------------
+房间: manufacture_exp_1
+当前效率: 169% | 订单容量: 54
+入驻干员: Fang, Perfumer, SnowHunter
+------------------------------
+房间: electric_room_0
+当前效率: 120% | 订单容量: 0
+入驻干员: Liskarm
+------------------------------
+房间: electric_room_1
+当前效率: 115% | 订单容量: 0
+入驻干员: Confess47
+------------------------------
+房间: electric_room_2
+当前效率: 120% | 订单容量: 0
+入驻干员: GALLUS2
+------------------------------
+
+进程已结束，退出代码为 0
