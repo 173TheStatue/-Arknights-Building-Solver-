@@ -39,7 +39,7 @@ def run_optimization(people_dir):
                   'Insider','Virtuosa','Lemuen','SanktaMiksaparato','Confess47']
     Exusiai_ops=['Exusiai','ExusiaiTheNewCovenant']
     BSSafe_ops=['Almond','Franka','Liskarm','Jassica','Vanilla','Surfer']
-    Robot_ops=['Confess47','GALLUS2','Lancet2','THRMEX','Castle-3']
+    Robot_ops=['Confess47','GALLUS2','Lancet2','THRMEX','Castle3','Friston3','JusticeKnight']
     C_more_than_16_ops={}
     #干员的解
     X={}
@@ -290,7 +290,7 @@ def run_optimization(people_dir):
                 model.AddMultiplicationEquality(Bellone_Vigil,[X['Bellone'][room],get_var('Vigil',room)])
                 C[room]+=2*Bellone_Vigil
     #作战指导录像：红豆、机械师、霜叶、白雪、食铁兽
-    ZuoZhanZhiDaoLuXiang_ops={'Vigna':2,'Mechanist':2,'Frostleaf':1,'Castle-3':1,'ShiraYuki':1,'FEater':0}
+    ZuoZhanZhiDaoLuXiang_ops={'Vigna':2,'Mechanist':2,'Frostleaf':1,'Castle3':1,'ShiraYuki':1,'FEater':0}
     for room in rooms:
         if 'exp' in room:
             for op in ZuoZhanZhiDaoLuXiang_ops:
@@ -392,7 +392,7 @@ def run_optimization(people_dir):
         for room in rooms:
             if 'manufacture' in room:
                 C[room]+=8*X['Beanstalk'][room]
-    #仓库整备α：卡缇
+    #仓库整备α：卡缇、米格鲁
     CangKuZhengBei_Alpha_ops={'Cardigan':2,'Beagle':2}
     for room in rooms:
         if 'manufacture' in room:
@@ -528,86 +528,104 @@ def run_optimization(people_dir):
             for op in MaiChongDianHu_Beta_ops:
                 if op_has_skill(MaiChongDianHu_Beta_ops,op):
                     E[room]+=20*X[op][room]
-    #热能充能α：煌（精零）
-    ReNengChongNeng_Alpha_ops=['Blaze','Lava']
+    #热能充能α：煌、炎熔、伊芙利特
+    ReNengChongNeng_Alpha_ops={'Blaze':2,'Lava':2,'Ifrit':0}
     for room in rooms:
         if 'electric' in room:
             for op in ReNengChongNeng_Alpha_ops:
-                E[room]+=10*X[op][room]
-    #热能充能β：烛煌（精二）
-    ReNengChongNeng_Beta_ops=['BlazeTheIgnitingSpark']
+                if op_has_skill(ReNengChongNeng_Alpha_ops,op):
+                    E[room]+=10*X[op][room]
+    #热能充能γ：烛煌、炎狱炎熔
+    ReNengChongNeng_Beta_ops={'BlazeTheIgnitingSpark':1,'LavaThePurgatory':1}
     for room in rooms:
         if 'electric' in room:
             for op in ReNengChongNeng_Beta_ops:
-                E[room]+=20*X[op][room]
-    #穹顶物流管理α：海霓（精零）
-    QiongDingWuLiuGuanLi_Alpha_ops=['Lucilla']
-    for room in rooms:
-        if 'electric' in room:
-            for op in QiongDingWuLiuGuanLi_Alpha_ops:
-                E[room]+=15*X[op][room]
-    #高热充能：伊芙利特（精二）
-    GaoReChongNeng_ops=['Ifrit']
-    for room in rooms:
-        if 'electric' in room:
-            for op in GaoReChongNeng_ops:
-                E[room]+=15*X[op][room]
+                if op_has_skill(ReNengChongNeng_Beta_ops,op):
+                    E[room]+=20*X[op][room]
+    #穹顶物流管理αβ：海霓
+    if people_dir['Lucilla']['owned']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=15*X['Lucilla'][room]
+    elif people_dir['Lucilla']['elite']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=20*X['Lucilla'][room]
+    #高热充能：伊芙利特
+    if people_dir['Ifrit']['elite']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=15*X['Ifrit'][room]
     #鸡电工程：GALLUS2
-    for room in rooms:
-        if 'electric' in room:
-            E[room]+=10*X['GALLUS2'][room]
+    if people_dir['GALLUS2']['owned']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=10*X['GALLUS2'][room]
     #鸡励机制：GALLUS2
-    for room in rooms:
-        if 'electric' in room:
-            JiLiJiZhi_bonus=model.NewIntVar(0,100,f'JiLiJiZhi_bonus_{room}')
-            model.Add(JiLiJiZhi_bonus==5*(Robots_in_electricroom_num-1)).OnlyEnforceIf(X['GALLUS2'][room])
-            model.Add(JiLiJiZhi_bonus==0).OnlyEnforceIf(X['GALLUS2'][room].Not())
-            E[room]+=JiLiJiZhi_bonus
+    if people_dir['GALLUS2']['elite']==True:
+        for room in rooms:
+            if 'electric' in room:
+                Has_Robots=model.NewBoolVar(f'Has_Robots_{room}')
+                model.Add(Robots_in_electricroom_num>=1).OnlyEnforceIf(Has_Robots)
+                model.Add(Robots_in_electricroom_num==0).OnlyEnforceIf(Has_Robots.Not())
+                E[room]+=5*Has_Robots
     #充能中：Confess47
-    for room in rooms:
-        if 'electric' in room:
-            E[room]+=10*X['Confess47'][room]
+    if people_dir['Confess47']['owned']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=10*X['Confess47'][room]
     #维护中：Confess47
     Laterano_in_electricroom_num=0
-    for room in rooms:
-        if 'electric' in room:
-            for op in Laterano_ops:
-                Laterano_in_electricroom_num+=get_var(op,room)
+    if people_dir['Confess47']['elite']==True:
+        for room in rooms:
+            if 'electric' in room:
+                for op in Laterano_ops:
+                    Laterano_in_electricroom_num+=get_var(op,room)
     for room in rooms:
         if 'electric' in room:
             Laterano_in_electricroom=model.NewBoolVar(f'Laterano_in_electricroom_{room}')
             model.Add(Laterano_in_electricroom_num>=2).OnlyEnforceIf(Laterano_in_electricroom)
             model.Add(Laterano_in_electricroom_num<=1).OnlyEnforceIf(Laterano_in_electricroom.Not())
             WeiHuZhong_bonus=model.NewIntVar(0,5,f'WeiHuZhong_bonus_{room}')
-            model.Add(WeiHuZhong_bonus==5).OnlyEnforceIf(Laterano_in_electricroom)
-            model.Add(WeiHuZhong_bonus==0).OnlyEnforceIf(Laterano_in_electricroom.Not())
+            Has_WeiHuZhong_bonus=model.NewBoolVar(f'Has_WeiHuZhong_bonus_{room}')
+            model.AddMultiplicationEquality(Has_WeiHuZhong_bonus,[Laterano_in_electricroom,X['Confess47'][room]])
+            model.Add(WeiHuZhong_bonus==5).OnlyEnforceIf(Has_WeiHuZhong_bonus)
+            model.Add(WeiHuZhong_bonus==0).OnlyEnforceIf(Has_WeiHuZhong_bonus.Not())
             E[room]+=WeiHuZhong_bonus
     #灯塔供能模块：深靛
-    for room in rooms:
-        if 'electric' in room:
-            E[room]+=15*X['Indigo'][room]
-    #技术交流α：空构（精零）
-    for room in rooms:
-        if 'electric' in room:
-            E[room]+=14*X['Spuria'][room]
-    #备用能源：Lancet2
-    BeiYongNengYuan_ops=['Lancet2','THRMEX']
+    if people_dir['Indigo']['elite']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=15*X['Indigo'][room]
+    #技术交流α：空构
+    if people_dir['Spuria']['owned']==True and people_dir['Indigo']['elite']==False:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=14*X['Spuria'][room]
+    #备用能源：Lancet2、THRMEX、Castle3、Friston3、正义骑士号
+    BeiYongNengYuan_ops={'Lancet2':2,'THRMEX':2,'Castle3':2,'Friston3':2,'JusticeKnight':2}
     for room in rooms:
         if 'electric' in room:
             for op in BeiYongNengYuan_ops:
-                E[room]+=10*X[op][room]
+                if op_has_skill(BeiYongNengYuan_ops,op):
+                    E[room]+=10*X[op][room]
     #能工巧匠：格雷伊
-    for room in rooms:
-        if 'electric' in room:
-            E[room]+=20*X['Greyy'][room]
+    if people_dir['Greyy']['owned']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=20*X['Greyy'][room]
     #清洁能源：清流
+    if people_dir['PureStream']['owned']==True:
+        for room in rooms:
+            if 'electric' in room:
+                E[room]+=15*X['PureStream'][room]
+    #设备维护：阿消、布丁
+    SheBeiWeiHu_ops={'Shaw':1,'Pudding':2}
     for room in rooms:
         if 'electric' in room:
-            E[room]+=15*X['PureStream'][room]
-    #设备维护：阿消
-    for room in rooms:
-        if 'electric' in room:
-            E[room]+=15*X['Shaw'][room]
+            for op in SheBeiWeiHu_ops:
+                if op_has_skill(SheBeiWeiHu_ops,op):
+                    E[room]+=15*X[op][room]
     ##最后加成技能
     #大就是好：泡泡
     for room in rooms:

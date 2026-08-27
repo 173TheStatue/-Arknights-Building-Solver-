@@ -4319,47 +4319,47 @@ variables {
   domain: 1
 }
 variables {
-  name: "Castle-3_in_trade_rooms_0"
+  name: "Castle3_in_trade_rooms_0"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_trade_rooms_1"
+  name: "Castle3_in_trade_rooms_1"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_manufacture_gold_0"
+  name: "Castle3_in_manufacture_gold_0"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_manufacture_gold_1"
+  name: "Castle3_in_manufacture_gold_1"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_manufacture_exp_0"
+  name: "Castle3_in_manufacture_exp_0"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_manufacture_exp_1"
+  name: "Castle3_in_manufacture_exp_1"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_electric_room_0"
+  name: "Castle3_in_electric_room_0"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_electric_room_1"
+  name: "Castle3_in_electric_room_1"
   domain: 0
   domain: 1
 }
 variables {
-  name: "Castle-3_in_electric_room_2"
+  name: "Castle3_in_electric_room_2"
   domain: 0
   domain: 1
 }
@@ -4654,19 +4654,19 @@ variables {
   domain: 120
 }
 variables {
-  name: "JiLiJiZhi_bonus_electric_room_0"
+  name: "Has_Robots_electric_room_0"
   domain: 0
-  domain: 100
+  domain: 1
 }
 variables {
-  name: "JiLiJiZhi_bonus_electric_room_1"
+  name: "Has_Robots_electric_room_1"
   domain: 0
-  domain: 100
+  domain: 1
 }
 variables {
-  name: "JiLiJiZhi_bonus_electric_room_2"
+  name: "Has_Robots_electric_room_2"
   domain: 0
-  domain: 100
+  domain: 1
 }
 variables {
   name: "Laterano_in_electricroom_electric_room_0"
@@ -4679,6 +4679,11 @@ variables {
   domain: 5
 }
 variables {
+  name: "Has_WeiHuZhong_bonus_electric_room_0"
+  domain: 0
+  domain: 1
+}
+variables {
   name: "Laterano_in_electricroom_electric_room_1"
   domain: 0
   domain: 1
@@ -4689,6 +4694,11 @@ variables {
   domain: 5
 }
 variables {
+  name: "Has_WeiHuZhong_bonus_electric_room_1"
+  domain: 0
+  domain: 1
+}
+variables {
   name: "Laterano_in_electricroom_electric_room_2"
   domain: 0
   domain: 1
@@ -4697,6 +4707,11 @@ variables {
   name: "WeiHuZhong_bonus_electric_room_2"
   domain: 0
   domain: 5
+}
+variables {
+  name: "Has_WeiHuZhong_bonus_electric_room_2"
+  domain: 0
+  domain: 1
 }
 variables {
   name: "bubble_bonus_manufacture_gold_0"
@@ -9402,7 +9417,7 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 789
+  enforcement_literal: 931
   linear {
     vars: 384
     vars: 385
@@ -9419,38 +9434,27 @@ constraints {
     vars: 870
     vars: 871
     vars: 872
-    vars: 931
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
     coeffs: 1
-    domain: -5
-    domain: -5
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    domain: 1
+    domain: 9223372036854775807
   }
 }
 constraints {
-  enforcement_literal: -790
-  linear {
-    vars: 931
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 790
+  enforcement_literal: -932
   linear {
     vars: 384
     vars: 385
@@ -9467,38 +9471,27 @@ constraints {
     vars: 870
     vars: 871
     vars: 872
-    vars: 932
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
     coeffs: 1
-    domain: -5
-    domain: -5
-  }
-}
-constraints {
-  enforcement_literal: -791
-  linear {
-    vars: 932
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
     coeffs: 1
     domain: 0
     domain: 0
   }
 }
 constraints {
-  enforcement_literal: 791
+  enforcement_literal: 932
   linear {
     vars: 384
     vars: 385
@@ -9515,31 +9508,131 @@ constraints {
     vars: 870
     vars: 871
     vars: 872
-    vars: 933
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
-    coeffs: -5
     coeffs: 1
-    domain: -5
-    domain: -5
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    domain: 1
+    domain: 9223372036854775807
   }
 }
 constraints {
-  enforcement_literal: -792
+  enforcement_literal: -933
   linear {
-    vars: 933
+    vars: 384
+    vars: 385
+    vars: 386
+    vars: 789
+    vars: 790
+    vars: 791
+    vars: 816
+    vars: 817
+    vars: 818
+    vars: 825
+    vars: 826
+    vars: 827
+    vars: 870
+    vars: 871
+    vars: 872
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 933
+  linear {
+    vars: 384
+    vars: 385
+    vars: 386
+    vars: 789
+    vars: 790
+    vars: 791
+    vars: 816
+    vars: 817
+    vars: 818
+    vars: 825
+    vars: 826
+    vars: 827
+    vars: 870
+    vars: 871
+    vars: 872
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    domain: 1
+    domain: 9223372036854775807
+  }
+}
+constraints {
+  enforcement_literal: -934
+  linear {
+    vars: 384
+    vars: 385
+    vars: 386
+    vars: 789
+    vars: 790
+    vars: 791
+    vars: 816
+    vars: 817
+    vars: 818
+    vars: 825
+    vars: 826
+    vars: 827
+    vars: 870
+    vars: 871
+    vars: 872
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
+    coeffs: 1
     coeffs: 1
     domain: 0
     domain: 0
@@ -9644,25 +9737,41 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 934
-  linear {
-    vars: 935
-    coeffs: 1
-    domain: 5
-    domain: 5
-  }
-}
-constraints {
-  enforcement_literal: -935
-  linear {
-    vars: 935
-    coeffs: 1
-    domain: 0
-    domain: 0
+  int_prod {
+    target {
+      vars: 936
+      coeffs: 1
+    }
+    exprs {
+      vars: 934
+      coeffs: 1
+    }
+    exprs {
+      vars: 384
+      coeffs: 1
+    }
   }
 }
 constraints {
   enforcement_literal: 936
+  linear {
+    vars: 935
+    coeffs: 1
+    domain: 5
+    domain: 5
+  }
+}
+constraints {
+  enforcement_literal: -937
+  linear {
+    vars: 935
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 937
   linear {
     vars: 177
     vars: 178
@@ -9711,7 +9820,7 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: -937
+  enforcement_literal: -938
   linear {
     vars: 177
     vars: 178
@@ -9760,25 +9869,41 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 936
+  int_prod {
+    target {
+      vars: 939
+      coeffs: 1
+    }
+    exprs {
+      vars: 937
+      coeffs: 1
+    }
+    exprs {
+      vars: 385
+      coeffs: 1
+    }
+  }
+}
+constraints {
+  enforcement_literal: 939
   linear {
-    vars: 937
+    vars: 938
     coeffs: 1
     domain: 5
     domain: 5
   }
 }
 constraints {
-  enforcement_literal: -937
+  enforcement_literal: -940
   linear {
-    vars: 937
+    vars: 938
     coeffs: 1
     domain: 0
     domain: 0
   }
 }
 constraints {
-  enforcement_literal: 938
+  enforcement_literal: 940
   linear {
     vars: 177
     vars: 178
@@ -9827,7 +9952,7 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: -939
+  enforcement_literal: -941
   linear {
     vars: 177
     vars: 178
@@ -9876,18 +10001,34 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 938
+  int_prod {
+    target {
+      vars: 942
+      coeffs: 1
+    }
+    exprs {
+      vars: 940
+      coeffs: 1
+    }
+    exprs {
+      vars: 386
+      coeffs: 1
+    }
+  }
+}
+constraints {
+  enforcement_literal: 942
   linear {
-    vars: 939
+    vars: 941
     coeffs: 1
     domain: 5
     domain: 5
   }
 }
 constraints {
-  enforcement_literal: -939
+  enforcement_literal: -943
   linear {
-    vars: 939
+    vars: 941
     coeffs: 1
     domain: 0
     domain: 0
@@ -9931,7 +10072,7 @@ constraints {
     vars: 641
     vars: 704
     vars: 713
-    vars: 940
+    vars: 943
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -9951,7 +10092,7 @@ constraints {
 constraints {
   enforcement_literal: -606
   linear {
-    vars: 940
+    vars: 943
     coeffs: 1
     domain: 0
     domain: 0
@@ -9971,7 +10112,7 @@ constraints {
     vars: 642
     vars: 705
     vars: 714
-    vars: 941
+    vars: 944
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -9991,7 +10132,7 @@ constraints {
 constraints {
   enforcement_literal: -607
   linear {
-    vars: 941
+    vars: 944
     coeffs: 1
     domain: 0
     domain: 0
@@ -10012,7 +10153,7 @@ constraints {
     vars: 643
     vars: 706
     vars: 715
-    vars: 942
+    vars: 945
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -10033,7 +10174,7 @@ constraints {
 constraints {
   enforcement_literal: -608
   linear {
-    vars: 942
+    vars: 945
     coeffs: 1
     domain: 0
     domain: 0
@@ -10054,7 +10195,7 @@ constraints {
     vars: 644
     vars: 707
     vars: 716
-    vars: 943
+    vars: 946
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -10075,7 +10216,7 @@ constraints {
 constraints {
   enforcement_literal: -609
   linear {
-    vars: 943
+    vars: 946
     coeffs: 1
     domain: 0
     domain: 0
@@ -10095,7 +10236,7 @@ constraints {
     vars: 641
     vars: 704
     vars: 713
-    vars: 944
+    vars: 947
     coeffs: -20
     coeffs: -20
     coeffs: -20
@@ -10115,7 +10256,7 @@ constraints {
 constraints {
   enforcement_literal: -642
   linear {
-    vars: 944
+    vars: 947
     coeffs: 1
     domain: 0
     domain: 0
@@ -10135,7 +10276,7 @@ constraints {
     vars: 642
     vars: 705
     vars: 714
-    vars: 945
+    vars: 948
     coeffs: -20
     coeffs: -20
     coeffs: -20
@@ -10155,7 +10296,7 @@ constraints {
 constraints {
   enforcement_literal: -643
   linear {
-    vars: 945
+    vars: 948
     coeffs: 1
     domain: 0
     domain: 0
@@ -10176,7 +10317,7 @@ constraints {
     vars: 643
     vars: 706
     vars: 715
-    vars: 946
+    vars: 949
     coeffs: -20
     coeffs: -20
     coeffs: -20
@@ -10197,7 +10338,7 @@ constraints {
 constraints {
   enforcement_literal: -644
   linear {
-    vars: 946
+    vars: 949
     coeffs: 1
     domain: 0
     domain: 0
@@ -10218,7 +10359,7 @@ constraints {
     vars: 644
     vars: 707
     vars: 716
-    vars: 947
+    vars: 950
     coeffs: -20
     coeffs: -20
     coeffs: -20
@@ -10239,7 +10380,7 @@ constraints {
 constraints {
   enforcement_literal: -645
   linear {
-    vars: 947
+    vars: 950
     coeffs: 1
     domain: 0
     domain: 0
@@ -10281,7 +10422,7 @@ constraints {
     vars: 911
     vars: 914
     vars: 918
-    vars: 948
+    vars: 951
     coeffs: -35
     coeffs: -30
     coeffs: -30
@@ -10424,8 +10565,8 @@ constraints {
     vars: 873
     vars: 882
     vars: 891
-    vars: 948
-    vars: 949
+    vars: 951
+    vars: 952
     coeffs: -45
     coeffs: -45
     coeffs: -45
@@ -10535,7 +10676,7 @@ constraints {
 constraints {
   enforcement_literal: -289
   linear {
-    vars: 949
+    vars: 952
     coeffs: 1
     domain: 0
     domain: 0
@@ -10577,7 +10718,7 @@ constraints {
     vars: 912
     vars: 916
     vars: 919
-    vars: 950
+    vars: 953
     coeffs: -35
     coeffs: -30
     coeffs: -30
@@ -10720,8 +10861,8 @@ constraints {
     vars: 874
     vars: 883
     vars: 892
-    vars: 950
-    vars: 951
+    vars: 953
+    vars: 954
     coeffs: -45
     coeffs: -45
     coeffs: -45
@@ -10831,7 +10972,7 @@ constraints {
 constraints {
   enforcement_literal: -290
   linear {
-    vars: 951
+    vars: 954
     coeffs: 1
     domain: 0
     domain: 0
@@ -10868,9 +11009,9 @@ constraints {
     vars: 677
     vars: 704
     vars: 713
-    vars: 940
-    vars: 944
-    vars: 952
+    vars: 943
+    vars: 947
+    vars: 955
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -10909,7 +11050,7 @@ constraints {
 constraints {
   enforcement_literal: -732
   linear {
-    vars: 952
+    vars: 955
     coeffs: 1
     domain: 0
     domain: 0
@@ -10918,7 +11059,7 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 953
+      vars: 956
       coeffs: 1
     }
     exprs {
@@ -10967,9 +11108,9 @@ constraints {
     vars: 678
     vars: 705
     vars: 714
-    vars: 941
-    vars: 945
-    vars: 954
+    vars: 944
+    vars: 948
+    vars: 957
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -11008,7 +11149,7 @@ constraints {
 constraints {
   enforcement_literal: -733
   linear {
-    vars: 954
+    vars: 957
     coeffs: 1
     domain: 0
     domain: 0
@@ -11017,7 +11158,7 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 955
+      vars: 958
       coeffs: 1
     }
     exprs {
@@ -11064,9 +11205,9 @@ constraints {
     vars: 697
     vars: 706
     vars: 715
-    vars: 942
-    vars: 946
-    vars: 956
+    vars: 945
+    vars: 949
+    vars: 959
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -11103,7 +11244,7 @@ constraints {
 constraints {
   enforcement_literal: -734
   linear {
-    vars: 956
+    vars: 959
     coeffs: 1
     domain: 0
     domain: 0
@@ -11112,7 +11253,7 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 957
+      vars: 960
       coeffs: 1
     }
     exprs {
@@ -11159,9 +11300,9 @@ constraints {
     vars: 698
     vars: 707
     vars: 716
-    vars: 943
-    vars: 947
-    vars: 958
+    vars: 946
+    vars: 950
+    vars: 961
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -11198,7 +11339,7 @@ constraints {
 constraints {
   enforcement_literal: -735
   linear {
-    vars: 958
+    vars: 961
     coeffs: 1
     domain: 0
     domain: 0
@@ -11207,7 +11348,7 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 959
+      vars: 962
       coeffs: 1
     }
     exprs {
@@ -11328,7 +11469,7 @@ constraints {
     vars: 875
     vars: 884
     vars: 893
-    vars: 960
+    vars: 963
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -11437,7 +11578,7 @@ constraints {
 constraints {
   enforcement_literal: -741
   linear {
-    vars: 960
+    vars: 963
     coeffs: 1
     domain: 0
     domain: 0
@@ -11474,10 +11615,10 @@ constraints {
     vars: 677
     vars: 704
     vars: 713
-    vars: 940
-    vars: 944
-    vars: 952
-    vars: 961
+    vars: 943
+    vars: 947
+    vars: 955
+    vars: 964
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -11517,7 +11658,7 @@ constraints {
 constraints {
   enforcement_literal: -741
   linear {
-    vars: 961
+    vars: 964
     coeffs: 1
     domain: 0
     domain: 0
@@ -11626,7 +11767,7 @@ constraints {
     vars: 876
     vars: 885
     vars: 894
-    vars: 962
+    vars: 965
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -11735,7 +11876,7 @@ constraints {
 constraints {
   enforcement_literal: -742
   linear {
-    vars: 962
+    vars: 965
     coeffs: 1
     domain: 0
     domain: 0
@@ -11772,10 +11913,10 @@ constraints {
     vars: 678
     vars: 705
     vars: 714
-    vars: 941
-    vars: 945
-    vars: 954
-    vars: 963
+    vars: 944
+    vars: 948
+    vars: 957
+    vars: 966
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -11815,7 +11956,7 @@ constraints {
 constraints {
   enforcement_literal: -742
   linear {
-    vars: 963
+    vars: 966
     coeffs: 1
     domain: 0
     domain: 0
@@ -11924,7 +12065,7 @@ constraints {
     vars: 877
     vars: 886
     vars: 895
-    vars: 964
+    vars: 967
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -12033,7 +12174,7 @@ constraints {
 constraints {
   enforcement_literal: -743
   linear {
-    vars: 964
+    vars: 967
     coeffs: 1
     domain: 0
     domain: 0
@@ -12068,10 +12209,10 @@ constraints {
     vars: 697
     vars: 706
     vars: 715
-    vars: 942
-    vars: 946
-    vars: 956
-    vars: 965
+    vars: 945
+    vars: 949
+    vars: 959
+    vars: 968
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -12109,7 +12250,7 @@ constraints {
 constraints {
   enforcement_literal: -743
   linear {
-    vars: 965
+    vars: 968
     coeffs: 1
     domain: 0
     domain: 0
@@ -12218,7 +12359,7 @@ constraints {
     vars: 878
     vars: 887
     vars: 896
-    vars: 966
+    vars: 969
     coeffs: -10
     coeffs: -10
     coeffs: -10
@@ -12327,7 +12468,7 @@ constraints {
 constraints {
   enforcement_literal: -744
   linear {
-    vars: 966
+    vars: 969
     coeffs: 1
     domain: 0
     domain: 0
@@ -12362,10 +12503,10 @@ constraints {
     vars: 698
     vars: 707
     vars: 716
-    vars: 943
-    vars: 947
-    vars: 958
-    vars: 967
+    vars: 946
+    vars: 950
+    vars: 961
+    vars: 970
     coeffs: -10
     coeffs: -10
     coeffs: -15
@@ -12403,7 +12544,7 @@ constraints {
 constraints {
   enforcement_literal: -744
   linear {
-    vars: 967
+    vars: 970
     coeffs: 1
     domain: 0
     domain: 0
@@ -12411,71 +12552,11 @@ constraints {
 }
 constraints {
   exactly_one {
-    literals: 968
-    literals: 969
-    literals: 970
     literals: 971
     literals: 972
-  }
-}
-constraints {
-  enforcement_literal: 968
-  linear {
-    vars: 288
-    vars: 297
-    coeffs: 1
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 968
-  linear {
-    vars: 306
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 969
-  linear {
-    vars: 288
-    vars: 297
-    coeffs: 1
-    coeffs: 1
-    domain: 1
-    domain: 1
-  }
-}
-constraints {
-  enforcement_literal: 969
-  linear {
-    vars: 306
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 970
-  linear {
-    vars: 288
-    vars: 297
-    coeffs: 1
-    coeffs: 1
-    domain: 2
-    domain: 2
-  }
-}
-constraints {
-  enforcement_literal: 970
-  linear {
-    vars: 306
-    coeffs: 1
-    domain: 0
-    domain: 0
+    literals: 973
+    literals: 974
+    literals: 975
   }
 }
 constraints {
@@ -12493,6 +12574,17 @@ constraints {
   enforcement_literal: 971
   linear {
     vars: 306
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 972
+  linear {
+    vars: 288
+    vars: 297
+    coeffs: 1
     coeffs: 1
     domain: 1
     domain: 1
@@ -12500,6 +12592,55 @@ constraints {
 }
 constraints {
   enforcement_literal: 972
+  linear {
+    vars: 306
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 973
+  linear {
+    vars: 288
+    vars: 297
+    coeffs: 1
+    coeffs: 1
+    domain: 2
+    domain: 2
+  }
+}
+constraints {
+  enforcement_literal: 973
+  linear {
+    vars: 306
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 974
+  linear {
+    vars: 288
+    vars: 297
+    coeffs: 1
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 974
+  linear {
+    vars: 306
+    coeffs: 1
+    domain: 1
+    domain: 1
+  }
+}
+constraints {
+  enforcement_literal: 975
   linear {
     vars: 288
     vars: 297
@@ -12510,7 +12651,7 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 972
+  enforcement_literal: 975
   linear {
     vars: 306
     coeffs: 1
@@ -12519,45 +12660,45 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 968
-  linear {
-    vars: 973
-    coeffs: 1
-    domain: 10000
-    domain: 10000
-  }
-}
-constraints {
-  enforcement_literal: 969
-  linear {
-    vars: 973
-    coeffs: 1
-    domain: 10082
-    domain: 10082
-  }
-}
-constraints {
-  enforcement_literal: 970
-  linear {
-    vars: 973
-    coeffs: 1
-    domain: 10098
-    domain: 10098
-  }
-}
-constraints {
   enforcement_literal: 971
   linear {
-    vars: 973
+    vars: 976
     coeffs: 1
-    domain: 10127
-    domain: 10127
+    domain: 10000
+    domain: 10000
   }
 }
 constraints {
   enforcement_literal: 972
   linear {
-    vars: 973
+    vars: 976
+    coeffs: 1
+    domain: 10082
+    domain: 10082
+  }
+}
+constraints {
+  enforcement_literal: 973
+  linear {
+    vars: 976
+    coeffs: 1
+    domain: 10098
+    domain: 10098
+  }
+}
+constraints {
+  enforcement_literal: 974
+  linear {
+    vars: 976
+    coeffs: 1
+    domain: 10127
+    domain: 10127
+  }
+}
+constraints {
+  enforcement_literal: 975
+  linear {
+    vars: 976
     coeffs: 1
     domain: 10131
     domain: 10131
@@ -12599,8 +12740,8 @@ constraints {
     vars: 911
     vars: 914
     vars: 918
-    vars: 949
-    vars: 974
+    vars: 952
+    vars: 977
     coeffs: -35
     coeffs: -30
     coeffs: -30
@@ -12644,15 +12785,15 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 975
+      vars: 978
       coeffs: 1
     }
     exprs {
-      vars: 974
+      vars: 977
       coeffs: 1
     }
     exprs {
-      vars: 973
+      vars: 976
       coeffs: 1
     }
   }
@@ -12660,11 +12801,11 @@ constraints {
 constraints {
   int_div {
     target {
-      vars: 976
+      vars: 979
       coeffs: 1
     }
     exprs {
-      vars: 975
+      vars: 978
       coeffs: 1
     }
     exprs {
@@ -12674,71 +12815,11 @@ constraints {
 }
 constraints {
   exactly_one {
-    literals: 977
-    literals: 978
-    literals: 979
     literals: 980
     literals: 981
-  }
-}
-constraints {
-  enforcement_literal: 977
-  linear {
-    vars: 289
-    vars: 298
-    coeffs: 1
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 977
-  linear {
-    vars: 307
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 978
-  linear {
-    vars: 289
-    vars: 298
-    coeffs: 1
-    coeffs: 1
-    domain: 1
-    domain: 1
-  }
-}
-constraints {
-  enforcement_literal: 978
-  linear {
-    vars: 307
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 979
-  linear {
-    vars: 289
-    vars: 298
-    coeffs: 1
-    coeffs: 1
-    domain: 2
-    domain: 2
-  }
-}
-constraints {
-  enforcement_literal: 979
-  linear {
-    vars: 307
-    coeffs: 1
-    domain: 0
-    domain: 0
+    literals: 982
+    literals: 983
+    literals: 984
   }
 }
 constraints {
@@ -12756,6 +12837,17 @@ constraints {
   enforcement_literal: 980
   linear {
     vars: 307
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 981
+  linear {
+    vars: 289
+    vars: 298
+    coeffs: 1
     coeffs: 1
     domain: 1
     domain: 1
@@ -12763,6 +12855,55 @@ constraints {
 }
 constraints {
   enforcement_literal: 981
+  linear {
+    vars: 307
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 982
+  linear {
+    vars: 289
+    vars: 298
+    coeffs: 1
+    coeffs: 1
+    domain: 2
+    domain: 2
+  }
+}
+constraints {
+  enforcement_literal: 982
+  linear {
+    vars: 307
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 983
+  linear {
+    vars: 289
+    vars: 298
+    coeffs: 1
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  enforcement_literal: 983
+  linear {
+    vars: 307
+    coeffs: 1
+    domain: 1
+    domain: 1
+  }
+}
+constraints {
+  enforcement_literal: 984
   linear {
     vars: 289
     vars: 298
@@ -12773,7 +12914,7 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 981
+  enforcement_literal: 984
   linear {
     vars: 307
     coeffs: 1
@@ -12782,45 +12923,45 @@ constraints {
   }
 }
 constraints {
-  enforcement_literal: 977
-  linear {
-    vars: 982
-    coeffs: 1
-    domain: 10000
-    domain: 10000
-  }
-}
-constraints {
-  enforcement_literal: 978
-  linear {
-    vars: 982
-    coeffs: 1
-    domain: 10082
-    domain: 10082
-  }
-}
-constraints {
-  enforcement_literal: 979
-  linear {
-    vars: 982
-    coeffs: 1
-    domain: 10098
-    domain: 10098
-  }
-}
-constraints {
   enforcement_literal: 980
   linear {
-    vars: 982
+    vars: 985
     coeffs: 1
-    domain: 10127
-    domain: 10127
+    domain: 10000
+    domain: 10000
   }
 }
 constraints {
   enforcement_literal: 981
   linear {
-    vars: 982
+    vars: 985
+    coeffs: 1
+    domain: 10082
+    domain: 10082
+  }
+}
+constraints {
+  enforcement_literal: 982
+  linear {
+    vars: 985
+    coeffs: 1
+    domain: 10098
+    domain: 10098
+  }
+}
+constraints {
+  enforcement_literal: 983
+  linear {
+    vars: 985
+    coeffs: 1
+    domain: 10127
+    domain: 10127
+  }
+}
+constraints {
+  enforcement_literal: 984
+  linear {
+    vars: 985
     coeffs: 1
     domain: 10131
     domain: 10131
@@ -12862,8 +13003,8 @@ constraints {
     vars: 912
     vars: 916
     vars: 919
-    vars: 951
-    vars: 983
+    vars: 954
+    vars: 986
     coeffs: -35
     coeffs: -30
     coeffs: -30
@@ -12907,15 +13048,15 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 984
+      vars: 987
       coeffs: 1
     }
     exprs {
-      vars: 983
+      vars: 986
       coeffs: 1
     }
     exprs {
-      vars: 982
+      vars: 985
       coeffs: 1
     }
   }
@@ -12923,96 +13064,6 @@ constraints {
 constraints {
   int_div {
     target {
-      vars: 985
-      coeffs: 1
-    }
-    exprs {
-      vars: 984
-      coeffs: 1
-    }
-    exprs {
-      offset: 10000
-    }
-  }
-}
-constraints {
-  enforcement_literal: 968
-  linear {
-    vars: 986
-    coeffs: 1
-    domain: 690
-    domain: 690
-  }
-}
-constraints {
-  enforcement_literal: 969
-  linear {
-    vars: 986
-    coeffs: 1
-    domain: 1560
-    domain: 1560
-  }
-}
-constraints {
-  enforcement_literal: 970
-  linear {
-    vars: 986
-    coeffs: 1
-    domain: 1774
-    domain: 1774
-  }
-}
-constraints {
-  enforcement_literal: 971
-  linear {
-    vars: 986
-    coeffs: 1
-    domain: 2076
-    domain: 2076
-  }
-}
-constraints {
-  enforcement_literal: 972
-  linear {
-    vars: 986
-    coeffs: 1
-    domain: 2125
-    domain: 2125
-  }
-}
-constraints {
-  int_prod {
-    target {
-      vars: 987
-      coeffs: 1
-    }
-    exprs {
-      vars: 387
-      coeffs: 1
-    }
-    exprs {
-      vars: 986
-      coeffs: 1
-    }
-  }
-}
-constraints {
-  linear {
-    vars: 976
-    vars: 988
-    coeffs: -1
-    coeffs: 1
-    domain: 0
-    domain: 0
-  }
-}
-constraints {
-  int_prod {
-    target {
-      vars: 989
-      coeffs: 1
-    }
-    exprs {
       vars: 988
       coeffs: 1
     }
@@ -13020,16 +13071,106 @@ constraints {
       vars: 987
       coeffs: 1
     }
+    exprs {
+      offset: 10000
+    }
   }
 }
 constraints {
-  int_div {
+  enforcement_literal: 971
+  linear {
+    vars: 989
+    coeffs: 1
+    domain: 690
+    domain: 690
+  }
+}
+constraints {
+  enforcement_literal: 972
+  linear {
+    vars: 989
+    coeffs: 1
+    domain: 1560
+    domain: 1560
+  }
+}
+constraints {
+  enforcement_literal: 973
+  linear {
+    vars: 989
+    coeffs: 1
+    domain: 1774
+    domain: 1774
+  }
+}
+constraints {
+  enforcement_literal: 974
+  linear {
+    vars: 989
+    coeffs: 1
+    domain: 2076
+    domain: 2076
+  }
+}
+constraints {
+  enforcement_literal: 975
+  linear {
+    vars: 989
+    coeffs: 1
+    domain: 2125
+    domain: 2125
+  }
+}
+constraints {
+  int_prod {
     target {
       vars: 990
       coeffs: 1
     }
     exprs {
+      vars: 387
+      coeffs: 1
+    }
+    exprs {
       vars: 989
+      coeffs: 1
+    }
+  }
+}
+constraints {
+  linear {
+    vars: 979
+    vars: 991
+    coeffs: -1
+    coeffs: 1
+    domain: 0
+    domain: 0
+  }
+}
+constraints {
+  int_prod {
+    target {
+      vars: 992
+      coeffs: 1
+    }
+    exprs {
+      vars: 991
+      coeffs: 1
+    }
+    exprs {
+      vars: 990
+      coeffs: 1
+    }
+  }
+}
+constraints {
+  int_div {
+    target {
+      vars: 993
+      coeffs: 1
+    }
+    exprs {
+      vars: 992
       coeffs: 1
     }
     exprs {
@@ -13039,56 +13180,56 @@ constraints {
 }
 constraints {
   linear {
-    vars: 988
-    vars: 990
     vars: 991
+    vars: 993
+    vars: 994
     coeffs: -1
     coeffs: -1
     coeffs: 1
     domain: 0
     domain: 0
-  }
-}
-constraints {
-  enforcement_literal: 977
-  linear {
-    vars: 992
-    coeffs: 1
-    domain: 690
-    domain: 690
-  }
-}
-constraints {
-  enforcement_literal: 978
-  linear {
-    vars: 992
-    coeffs: 1
-    domain: 1560
-    domain: 1560
-  }
-}
-constraints {
-  enforcement_literal: 979
-  linear {
-    vars: 992
-    coeffs: 1
-    domain: 1774
-    domain: 1774
   }
 }
 constraints {
   enforcement_literal: 980
   linear {
-    vars: 992
+    vars: 995
+    coeffs: 1
+    domain: 690
+    domain: 690
+  }
+}
+constraints {
+  enforcement_literal: 981
+  linear {
+    vars: 995
+    coeffs: 1
+    domain: 1560
+    domain: 1560
+  }
+}
+constraints {
+  enforcement_literal: 982
+  linear {
+    vars: 995
+    coeffs: 1
+    domain: 1774
+    domain: 1774
+  }
+}
+constraints {
+  enforcement_literal: 983
+  linear {
+    vars: 995
     coeffs: 1
     domain: 2076
     domain: 2076
   }
 }
 constraints {
-  enforcement_literal: 981
+  enforcement_literal: 984
   linear {
-    vars: 992
+    vars: 995
     coeffs: 1
     domain: 2125
     domain: 2125
@@ -13097,7 +13238,7 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 993
+      vars: 996
       coeffs: 1
     }
     exprs {
@@ -13105,15 +13246,15 @@ constraints {
       coeffs: 1
     }
     exprs {
-      vars: 992
+      vars: 995
       coeffs: 1
     }
   }
 }
 constraints {
   linear {
-    vars: 985
-    vars: 994
+    vars: 988
+    vars: 997
     coeffs: -1
     coeffs: 1
     domain: 0
@@ -13123,15 +13264,15 @@ constraints {
 constraints {
   int_prod {
     target {
-      vars: 995
+      vars: 998
       coeffs: 1
     }
     exprs {
-      vars: 994
+      vars: 997
       coeffs: 1
     }
     exprs {
-      vars: 993
+      vars: 996
       coeffs: 1
     }
   }
@@ -13139,11 +13280,11 @@ constraints {
 constraints {
   int_div {
     target {
-      vars: 996
+      vars: 999
       coeffs: 1
     }
     exprs {
-      vars: 995
+      vars: 998
       coeffs: 1
     }
     exprs {
@@ -13153,9 +13294,9 @@ constraints {
 }
 constraints {
   linear {
-    vars: 994
-    vars: 996
     vars: 997
+    vars: 999
+    vars: 1000
     coeffs: -1
     coeffs: -1
     coeffs: 1
@@ -13205,8 +13346,8 @@ constraints {
 }
 constraints {
   linear {
-    vars: 991
-    vars: 999
+    vars: 994
+    vars: 1002
     coeffs: -1
     coeffs: 1
     domain: 0
@@ -13216,11 +13357,11 @@ constraints {
 constraints {
   int_div {
     target {
-      vars: 1000
+      vars: 1003
       coeffs: 1
     }
     exprs {
-      vars: 999
+      vars: 1002
       coeffs: 16
     }
     exprs {
@@ -13231,7 +13372,7 @@ constraints {
 constraints {
   enforcement_literal: -397
   linear {
-    vars: 998
+    vars: 1001
     coeffs: 1
     domain: 0
     domain: 0
@@ -13240,8 +13381,8 @@ constraints {
 constraints {
   enforcement_literal: 396
   linear {
-    vars: 998
-    vars: 1000
+    vars: 1001
+    vars: 1003
     coeffs: 1
     coeffs: -1
     domain: 0
@@ -13290,8 +13431,8 @@ constraints {
 }
 constraints {
   linear {
-    vars: 997
-    vars: 1002
+    vars: 1000
+    vars: 1005
     coeffs: -1
     coeffs: 1
     domain: 0
@@ -13301,11 +13442,11 @@ constraints {
 constraints {
   int_div {
     target {
-      vars: 1003
+      vars: 1006
       coeffs: 1
     }
     exprs {
-      vars: 1002
+      vars: 1005
       coeffs: 16
     }
     exprs {
@@ -13316,7 +13457,7 @@ constraints {
 constraints {
   enforcement_literal: -398
   linear {
-    vars: 1001
+    vars: 1004
     coeffs: 1
     domain: 0
     domain: 0
@@ -13325,8 +13466,8 @@ constraints {
 constraints {
   enforcement_literal: 397
   linear {
-    vars: 1001
-    vars: 1003
+    vars: 1004
+    vars: 1006
     coeffs: 1
     coeffs: -1
     domain: 0
@@ -13380,9 +13521,6 @@ objective {
   vars: 336
   vars: 337
   vars: 338
-  vars: 357
-  vars: 358
-  vars: 359
   vars: 384
   vars: 385
   vars: 386
@@ -13536,6 +13674,9 @@ objective {
   vars: 852
   vars: 853
   vars: 854
+  vars: 870
+  vars: 871
+  vars: 872
   vars: 900
   vars: 901
   vars: 920
@@ -13546,19 +13687,16 @@ objective {
   vars: 932
   vars: 933
   vars: 935
-  vars: 937
-  vars: 939
-  vars: 940
+  vars: 938
   vars: 941
-  vars: 942
   vars: 943
   vars: 944
   vars: 945
   vars: 946
   vars: 947
-  vars: 952
-  vars: 953
-  vars: 954
+  vars: 948
+  vars: 949
+  vars: 950
   vars: 955
   vars: 956
   vars: 957
@@ -13572,10 +13710,13 @@ objective {
   vars: 965
   vars: 966
   vars: 967
-  vars: 991
-  vars: 997
-  vars: 998
+  vars: 968
+  vars: 969
+  vars: 970
+  vars: 994
+  vars: 1000
   vars: 1001
+  vars: 1004
   offset: -7000236
   scaling_factor: -1
   coeffs: -100010
@@ -13624,9 +13765,6 @@ objective {
   coeffs: -250000
   coeffs: -250000
   coeffs: -250000
-  coeffs: -140000
-  coeffs: -140000
-  coeffs: -140000
   coeffs: -100000
   coeffs: -100000
   coeffs: -100000
@@ -13780,15 +13918,18 @@ objective {
   coeffs: -150000
   coeffs: -150000
   coeffs: -150000
+  coeffs: -100000
+  coeffs: -100000
+  coeffs: -100000
   coeffs: -4
   coeffs: -4
   coeffs: -2
   coeffs: -2
   coeffs: -10000
   coeffs: -10000
-  coeffs: -10000
-  coeffs: -10000
-  coeffs: -10000
+  coeffs: -50000
+  coeffs: -50000
+  coeffs: -50000
   coeffs: -10000
   coeffs: -10000
   coeffs: -10000

@@ -111,7 +111,7 @@
   "Mantra": {"owned": false, "elite": false, "CHname": "真言"},
   "April": {"owned": false, "elite": false, "CHname": "四月"},
   "SilverAsh": {"owned": false, "elite": false, "CHname": "银灰"},
-  "Castle-3": {"owned": true, "elite": false, "CHname": "Castle-3"},
+  "Castle3": {"owned": true, "elite": false, "CHname": "Castle3"},
   "ShiraYuki": {"owned": true, "elite": false, "CHname": "白雪"},
   "Quartz": {"owned": false, "elite": false, "CHname": "石英"},
   "FEater": {"owned": false, "elite": false, "CHname": "食铁兽"},
@@ -121,5 +121,9 @@
   "Roberta": {"owned": true, "elite": false, "CHname": "罗比菈塔"},
   "Scavenger": {"owned": true, "elite": false, "CHname": "清道夫"},
   "ThronsTheLodestar": {"owned": false, "elite": false, "CHname": "引星棘刺"},
-  "Bryophyta": {"owned": false, "elite": false, "CHname": "苍苔"}
+  "Bryophyta": {"owned": false, "elite": false, "CHname": "苍苔"},
+  "LavaThePurgatory": {"owned": false, "elite": false, "CHname": "炎狱炎熔"},
+  "Friston3": {"owned": false, "elite": false, "CHname": "Friston3"},
+  "JusticeKnight": {"owned": false, "elite": false, "CHname": "正义骑士号"},
+  "Pudding": {"owned": false, "elite": false, "CHname": "布丁"}
 }
