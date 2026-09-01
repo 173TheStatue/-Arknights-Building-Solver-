@@ -33,6 +33,12 @@ pip install ortools
 - 完善了部分代码
 - 修复了GALLUS2、Confess47计算错误的bug
 
+### v0.1.2-2026/09/01
+
+- 修复了部分干员未拥有时触发KeyError的bug
+- 修复了但书污染trade_room_0房间效率的bug
+- 增添了部分干员及技能
+
 ## 快速开始
 
 1. 克隆仓库并进入目录：
