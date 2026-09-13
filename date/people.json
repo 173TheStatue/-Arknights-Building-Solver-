@@ -141,9 +141,21 @@
   "Muelsyse": {"owned": false, "elite": false, "CHname": "缪尔塞斯"},
   "SilenceTheParadigmatic": {"owned": false, "elite": false, "CHname": "淬羽赫默"},
   "Вий": {"owned": false, "elite": false, "CHname": "维伊"},
-  "WaaiFu": {"owned": true, "elite": true, "CHname": "槐琥"},
+  "WaaiFu": {"owned": true, "elite": false, "CHname": "槐琥"},
   "Marcille": {"owned": false, "elite": false, "CHname": "玛露西尔"},
   "Ashlock": {"owned": false, "elite": false, "CHname": "灰毫"},
   "Fartooth": {"owned": false, "elite": false, "CHname": "远牙"},
-  "WildMane": {"owned": false, "elite": false, "CHname": "野鬃"}
+  "WildMane": {"owned": false, "elite": false, "CHname": "野鬃"},
+  "Eunectes": {"owned": false, "elite": false, "CHname": "森蚺"},
+  "Passenger": {"owned": false, "elite": false, "CHname": "异客"},
+  "Windflit": {"owned": false, "elite": false, "CHname": "掠风"},
+  "Scene": {"owned": false, "elite": false, "CHname": "稀音"},
+  "Bena": {"owned": false, "elite": false, "CHname": "贝娜"},
+  "Poca": {"owned": false, "elite": false, "CHname": "早露"},
+  "Zima": {"owned": false, "elite": false, "CHname": "凛冬"},
+  "Истина": {"owned": false, "elite": false, "CHname": "真理"},
+  "Лето": {"owned": false, "elite": false, "CHname": "烈夏"},
+  "Absinthe": {"owned": false, "elite": false, "CHname": "苦艾"},
+  "ZimaTheRagingTide": {"owned": false, "elite": false, "CHname": "怒潮凛冬"},
+  "Ceobe": {"owned": false, "elite": false, "CHname": "刻俄柏"}
 }

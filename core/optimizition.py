@@ -42,6 +42,8 @@ def run_optimization(people_dir):
     Robot_ops=['Confess47','GALLUS2','Lancet2','THRMEX','Castle3','Friston3','JusticeKnight']
     RhineLab_ops=['Silence','Ifrit','Saria','Ptilopsis','Mayer','Magallan','Dorothy','Astgenne','Muelsyse','Nasti']
     C_more_than_16_ops={}
+    A1_team_ops=['Hibiscus','Lava','Beagle','Fang','Kroos']
+    Ursus_students_ops=['Poca','Zima','Истина','Gumi','Лето','Absinthe']
     #干员的解
     X={}
     for op in owned_people:
@@ -442,7 +444,7 @@ def run_optimization(people_dir):
     if people_dir['Volcan']['elite']==True:
         for room in rooms:
             if 'manufacture' in room:
-                E[room]+=5*X['Volcan'][room]
+                E[room]-=5*X['Volcan'][room]
                 C[room]+=19*X['Volcan'][room]
                 C_more_than_16_ops['Volcan']=19
     #模糊视线：铅踝
@@ -461,6 +463,11 @@ def run_optimization(people_dir):
         for room in rooms:
             if 'manufacture' in room:
                 C[room]+=10*X['Bubble'][room]
+    #剪辑α：稀音
+    if people_dir['Scene']['elite']==True:
+        for room in rooms:
+            if 'exp' in room:
+                C[room]+=12*X['Scene'][room]
     #剪辑β：卡达
     if people_dir['Click']['elite']==True:
         for room in rooms:
@@ -556,6 +563,11 @@ def run_optimization(people_dir):
         for room in rooms:
             if 'exp' in room:
                 E[room]+=30*X['ExecutorTheExFoedere'][room]
+    #合理利用：圣约送葬人
+    if people_dir['ExecutorTheExFoedere']['elite']==True:
+        for room in rooms:
+            if 'exp' in room:
+                C[room]+=4*X['ExecutorTheExFoedere'][room]
     #逆境荣光：弑君者
     if people_dir['Crownslayer']['elite']==True:
         for room in rooms:
@@ -571,6 +583,11 @@ def run_optimization(people_dir):
         for room in rooms:
             if 'exp' in room:
                 E[room]+=25*X['Pallas'][room]
+    #智慧之境：帕拉斯
+    if people_dir['Pallas']['owned']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                C[room]+=8*X['Pallas'][room]
     #造价高昂：娜斯提（此处或许可使用AddMinEquality进行优化，但是这不重要）
     RhineLab_num=0
     for room in rooms:
@@ -603,8 +620,14 @@ def run_optimization(people_dir):
                 model.Add(DaGongXinDe_bonus==5*JinShuGongYi_num).OnlyEnforceIf(X['Bryophyta'][room])
                 model.Add(DaGongXinDe_bonus==0).OnlyEnforceIf(X['Bryophyta'][room].Not())
                 E[room]+=DaGongXinDe_bonus
-    #莱茵科技α：
-    #莱茵科技β：
+    #莱茵科技α：星源、白面鸮、赫默
+    LaiYinKeJi_Alpha_ops={'Astgenne':0,'Ptilopsis':0,'Silence':0}
+    for room in rooms:
+        if 'manufacture' in room:
+            for op in LaiYinKeJi_Alpha_ops:
+                if op_has_skill(LaiYinKeJi_Alpha_ops,op):
+                    E[room]+=15*X[op][room]
+    #莱茵科技β：多萝西、娜斯提、星源、溯光星源、白面鸮、赫默
     LaiYinKeJi_Beta_ops={'Dorothy':1,'Nasti':2,'Astgenne':1,'AstgenneTheLightchaser':1,'Ptilopsis':1,'Silence':1}
     for room in rooms:
         if 'manufacture' in room:
@@ -616,6 +639,38 @@ def run_optimization(people_dir):
         for room in rooms:
             if 'manufacture' in room:
                 E[room]+=30*X['SilenceTheParadigmatic'][room]
+    #源石技艺理论应用：多萝西
+    LaiYinKeJi_num_dir={}
+    for room in rooms:
+        LaiYinKeJi_num_dir[room]=0
+        if 'manufacture' in room:
+            LaiYinKeJi_skill_count=0
+            for op in LaiYinKeJi_Alpha_ops:
+                if op_has_skill(LaiYinKeJi_Alpha_ops,op):
+                    LaiYinKeJi_skill_count+=get_var(op,room)
+            for op in LaiYinKeJi_Beta_ops:
+                if op_has_skill(LaiYinKeJi_Beta_ops,op):
+                    LaiYinKeJi_skill_count+=get_var(op,room)
+            if people_dir['SilenceTheParadigmatic']['elite']==True:
+                LaiYinKeJi_skill_count+=X['SilenceTheParadigmatic'][room]
+            LaiYinKeJi_num_dir[room]=LaiYinKeJi_skill_count
+    if people_dir['Dorothy']['owned']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                LaiYinKeJi_skill_num=LaiYinKeJi_num_dir[room]
+                YuanShiJiYiLiLunYingYong_bonus=model.NewIntVar(0,15,f'YuanShiJiYiLiLunYingYong_bonus_{room}')
+                model.Add(YuanShiJiYiLiLunYingYong_bonus==5*LaiYinKeJi_skill_num).OnlyEnforceIf(X['Dorothy'][room])
+                model.Add(YuanShiJiYiLiLunYingYong_bonus==0).OnlyEnforceIf(X['Dorothy'][room].Not())
+                E[room]+=YuanShiJiYiLiLunYingYong_bonus
+    #勘探背包：溯光星源
+    if people_dir['AstgenneTheLightchaser']['owned']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                KanTanBeiBao_num=LaiYinKeJi_num_dir[room]
+                KanTanBeiBao_bonus=model.NewIntVar(0,15,f'KanTanBeiBao_bonus_{room}')
+                model.Add(KanTanBeiBao_bonus==5*KanTanBeiBao_num).OnlyEnforceIf(X['AstgenneTheLightchaser'][room])
+                model.Add(KanTanBeiBao_bonus==0).OnlyEnforceIf(X['AstgenneTheLightchaser'][room].Not())
+                C[room]+=KanTanBeiBao_bonus
     #手艺人（视训练室等级提升效率，暂时定为30%）：维伊
     if people_dir['Вий']['elite']==True:
         for room in rooms:
@@ -649,6 +704,107 @@ def run_optimization(people_dir):
             for op in HongSongQiShiTuan_Beta_ops:
                 if op_has_skill(HongSongQiShiTuan_Beta_ops,op):
                     E[room]+=25*X[op][room]
+    #意识兼容：海沫
+    BiaoZhunHua_num_dir={}
+    if people_dir['Highmore']['owned']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                BiaoZhunHua_num=0
+                YiShiJianRong_num=0
+                BiaoZhunHua_num_final=model.NewIntVar(0,3,f'BiaoZhunHua_num_final_{room}')
+                for op in BiaoZhunHua_Alpha_ops:
+                    if op_has_skill(BiaoZhunHua_Alpha_ops,op):
+                        BiaoZhunHua_num+=X[op][room]
+                for op in BiaoZhunHua_Beta_ops:
+                    if op_has_skill(BiaoZhunHua_Beta_ops,op):
+                        BiaoZhunHua_num+=X[op][room]
+                for op in LaiYinKeJi_Alpha_ops:
+                    if op_has_skill(LaiYinKeJi_Alpha_ops,op):
+                        YiShiJianRong_num+=X[op][room]
+                for op in LaiYinKeJi_Beta_ops:
+                    if op_has_skill(LaiYinKeJi_Beta_ops,op):
+                        YiShiJianRong_num+=X[op][room]
+                if people_dir['SilenceTheParadigmatic']['elite']==True:
+                    YiShiJianRong_num+=get_var('SilenceTheParadigmatic',room)
+                for op in HongSongQiShiTuan_Alpha_ops:
+                    if op_has_skill(HongSongQiShiTuan_Alpha_ops,op):
+                        YiShiJianRong_num+=X[op][room]
+                for op in HongSongQiShiTuan_Beta_ops:
+                    if op_has_skill(HongSongQiShiTuan_Beta_ops,op):
+                        YiShiJianRong_num+=X[op][room]
+                model.Add(BiaoZhunHua_num_final==BiaoZhunHua_num+YiShiJianRong_num).OnlyEnforceIf(X['Highmore'][room])
+                model.Add(BiaoZhunHua_num_final==BiaoZhunHua_num).OnlyEnforceIf(X['Highmore'][room].Not())
+                BiaoZhunHua_num_dir[room]=BiaoZhunHua_num_final
+    #意识协议：水月
+    if people_dir['Mizuki']['owned']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                YiShiXieYi_num=BiaoZhunHua_num_dir[room]
+                YiShiXieYi_bonus=model.NewIntVar(0,15,f'YiShiXieYi_bonus_{room}')
+                model.Add(YiShiXieYi_bonus==5*YiShiXieYi_num).OnlyEnforceIf(X['Mizuki'][room])
+                model.Add(YiShiXieYi_bonus==0).OnlyEnforceIf(X['Mizuki'][room].Not())
+                E[room]+=YiShiXieYi_bonus
+    #重聚时光：历阵锐枪芬
+    if people_dir['FangTheFireSharpened']['elite']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                A1_num=0
+                ChongJvShiGuang_bonus=model.NewIntVar(0,20,f'A1_num_bonus_{room}')
+                for op in A1_team_ops:
+                    A1_num+=X[op][room]
+                model.Add(ChongJvShiGuang_bonus==10*A1_num).OnlyEnforceIf(X['FangTheFireSharpened'][room])
+                model.Add(ChongJvShiGuang_bonus==0).I=OnlyEnforceIf(X['FangTheFireSharpened'][room].Not())
+                E[room]+=ChongJvShiGuang_bonus
+    #可靠助手：贝娜
+    if people_dir['Bena']['owned']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                C_more_than_16_ops['Bena']=17
+                E[room]-=20*X['Bena'][room]
+                C[room]+=17*X['Bena'][room]
+    #等不及（与心情相关）：刻俄柏
+    if people_dir['Ceobe']['elite']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                E[room]+=24*X['Ceobe'][room]
+    #都想要：刻俄柏
+    if people_dir['Ceobe']['owned']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                C[room]+=8*X['Ceobe'][room]
+    #战阵领袖：怒潮凛冬
+    if people_dir['ZimaTheRagingTide']['owned']==True and people_dir['Ceobe']['elite']==False:
+        for room in rooms:
+            if 'exp' in room:
+                E[room]+=30*X['ZimaTheRagingTide'][room]
+    #情同手足：怒潮凛冬
+    if people_dir['ZimaTheRagingTide']['elite']==True:
+        for room in rooms:
+            if 'exp' in room:
+                E[room]+=30*X['ZimaTheRagingTide'][room]
+                Ursus_students_num=0
+                Has_Ursus_students=model.NewBoolVar(f'Has_Ursus_students_{room}')
+                Has_QingTongShouZu_bonus=model.NewBoolVar(f'Has_QingTongShouZu_bonus_{room}')
+                for op in Ursus_students_ops:
+                    Ursus_students_num+=get_var(op,room)
+                model.Add(Ursus_students_num>=1).OnlyEnforceIf(Has_Ursus_students)
+                model.Add(Ursus_students_num==0).OnlyEnforceIf(Has_Ursus_students.Not())
+                model.AddMultiplicationEquality(Has_QingTongShouZu_bonus,[Has_Ursus_students,X['ZimaTheRagingTide'][room]])
+                E[room]+=10*Has_QingTongShouZu_bonus
+    #患难拍档:烈夏
+    if people_dir['Лето']['elite']==True:
+        Gumi_in_trade_room=model.NewBoolVar('Gumi_in_trade_room')
+        Gumi_in_trade_room_int=0
+        for room in rooms:
+            if 'trade' in room:
+                Gumi_in_trade_room_int+=get_var('Gumi',room)
+        model.Add(Gumi_in_trade_room_int==1).OnlyEnforceIf(Gumi_in_trade_room)
+        model.Add(Gumi_in_trade_room_int==0).OnlyEnforceIf(Gumi_in_trade_room.Not())
+        for room in rooms:
+            if 'exp' in room:
+                Has_HuanNanPaiDang_bonus=model.NewBoolVar(f'Has_HuanNanPaiDang_bonus_{room}')
+                model.AddMultiplicationEquality(Has_HuanNanPaiDang_bonus,[Gumi_in_trade_room,X['Лето'][room]])
+                E[room]+=35*Has_HuanNanPaiDang_bonus
     #脉冲电弧β：雷蛇
     MaiChongDianHu_Beta_ops={'Liskarm':1}
     for room in rooms:
@@ -813,6 +969,8 @@ def run_optimization(people_dir):
                 E[room]+=Z_DiYu_bonus
     #仿生海龙（根据设施数量提供加成）：温蒂
     FangShengHaiLong_dir={}
+    for room in rooms:
+        FangShengHaiLong_dir[room]=0
     if people_dir['Weedy']['elite']==True:
         for room in rooms:
             if 'manufacture' in room:
@@ -825,6 +983,42 @@ def run_optimization(people_dir):
                 FangShengHaiLong_dir[room]=FangShengHaiLong_bonus
                 E[room]-=Z_FangShengHaiLong
                 E[room]+=FangShengHaiLong_bonus
+    #自动化α（根据设施数量提供加成）：森蚺、掠风、异客
+    ZiDongHua_Alpha_dir={}
+    for room in rooms:
+        ZiDongHua_Alpha_dir[room]=0
+    ZiDongHua_Alpha_ops={'Eunectes':0,'Passenger':1,'Windflit':1}
+    for room in rooms:
+        if 'manufacture' in room:
+            for op in ZiDongHua_Alpha_ops:
+                if op_has_skill(ZiDongHua_Alpha_ops,op):
+                    Normal_Buffs_Total_ZiDongHua_Alpha = E[room]-100-ZaiShengNengYuan_dir[room]-YuanZhiSuJinFuChanWu_dir[room]-FangShengHaiLong_dir[room]
+                    Z_ZiDongHua_Alpha=model.NewIntVar(0,2000,f'Z_ZiDongHua_Alpha_{room}')
+                    model.Add(Z_ZiDongHua_Alpha==Normal_Buffs_Total_ZiDongHua_Alpha).OnlyEnforceIf(X[op][room])
+                    model.Add(Z_ZiDongHua_Alpha==0).OnlyEnforceIf(X[op][room].Not())
+                    ZiDongHua_Alpha_bonus=model.NewIntVar(0,75,f'ZiDongHua_Alpha_bonus_{room}')
+                    model.AddMultiplicationEquality(ZiDongHua_Alpha_bonus,[5*ElectricRoomNum,X[op][room]])
+                    ZiDongHua_Alpha_dir[room]+=ZiDongHua_Alpha_bonus
+                    E[room]-=Z_ZiDongHua_Alpha
+                    E[room]+=ZiDongHua_Alpha_bonus
+    #自动化β（根据设施数量提供加成）：森蚺、温蒂
+    ZiDongHua_Beta_dir={}
+    for room in rooms:
+        ZiDongHua_Beta_dir[room]=0
+    ZiDongHua_Beta_ops={'Weedy':0,'Eunectes':1}
+    for room in rooms:
+        if 'manufacture' in room:
+            for op in ZiDongHua_Beta_ops:
+                if op_has_skill(ZiDongHua_Beta_ops,op):
+                    Normal_Buffs_Total_ZiDongHua_Beta=E[room]-100-ZaiShengNengYuan_dir[room]-YuanZhiSuJinFuChanWu_dir[room]-FangShengHaiLong_dir[room]-ZiDongHua_Alpha_dir[room]
+                    Z_ZiDongHua_Beta=model.NewIntVar(0,2000,f'Z_ZiDongHua_Beta_{room}')
+                    model.Add(Z_ZiDongHua_Beta==Normal_Buffs_Total_ZiDongHua_Beta).OnlyEnforceIf(X[op][room])
+                    model.Add(Z_ZiDongHua_Beta==0).OnlyEnforceIf(X[op][room].Not())
+                    ZiDongHua_Beta_bonus=model.NewIntVar(0,75,f'ZiDongHua_Beta_bonus_{room}')
+                    model.AddMultiplicationEquality(ZiDongHua_Beta_bonus,[10*ElectricRoomNum,X[op][room]])
+                    ZiDongHua_Beta_dir[room]+=ZiDongHua_Beta_bonus
+                    E[room]-=Z_ZiDongHua_Beta
+                    E[room]+=ZiDongHua_Beta_bonus
     #科学改造：冬时
     if people_dir['Снегурочка']['owned']==True and people_dir['Снегурочка']['elite']==False:
         for room in rooms:
@@ -832,28 +1026,11 @@ def run_optimization(people_dir):
                 DongShi_count=0
                 for op in owned_people:
                     DongShi_count+=X[op][room]
-                Normal_bonus=E[room]-100-ZaiShengNengYuan_dir[room]-FangShengHaiLong_dir[room]-YuanZhiSuJinFuChanWu_dir[room]
+                Normal_bonus=E[room]-100-ZaiShengNengYuan_dir[room]-FangShengHaiLong_dir[room]-YuanZhiSuJinFuChanWu_dir[room]-ZiDongHua_Beta_dir[room]-ZiDongHua_Alpha_dir[room]
                 Z_LiuChengYouHua=model.NewIntVar(0,2000,f'Z_LiuChengYouHua_{room}')
                 model.Add(Z_LiuChengYouHua==Normal_bonus).OnlyEnforceIf(X['Снегурочка'][room])
                 model.Add(Z_LiuChengYouHua==0).OnlyEnforceIf(X['Снегурочка'][room].Not())
                 E[room]-=Z_LiuChengYouHua
-                C[room]+=5*X['Снегурочка'][room]
-    #流程优化：冬时
-    if people_dir['Снегурочка']['elite']==True:
-        for room in rooms:
-            if 'manufacture' in room:
-                DongShi_count=0
-                for op in owned_people:
-                    DongShi_count+=X[op][room]
-                LiuChengYouHua_bonus=model.NewIntVar(0,30,f'LiuChengYouHua_bonus_{room}')
-                model.Add(LiuChengYouHua_bonus==10*DongShi_count).OnlyEnforceIf(X['Снегурочка'][room])
-                model.Add(LiuChengYouHua_bonus==0).OnlyEnforceIf(X['Снегурочка'][room].Not())
-                Normal_bonus=E[room]-100-ZaiShengNengYuan_dir[room]-FangShengHaiLong_dir[room]-YuanZhiSuJinFuChanWu_dir[room]
-                Z_LiuChengYouHua=model.NewIntVar(0,2000,f'Z_LiuChengYouHua_{room}')
-                model.Add(Z_LiuChengYouHua==Normal_bonus).OnlyEnforceIf(X['Снегурочка'][room])
-                model.Add(Z_LiuChengYouHua==0).OnlyEnforceIf(X['Снегурочка'][room].Not())
-                E[room]-=Z_LiuChengYouHua
-                E[room]+=LiuChengYouHua_bonus
                 C[room]+=5*X['Снегурочка'][room]
     # 配合意识：槐琥（本技能过于复杂，目前暂时采用AI生成并保留注释）
     if people_dir['WaaiFu']['elite'] == True:
@@ -863,10 +1040,12 @@ def run_optimization(people_dir):
                 zsn_var = ZaiShengNengYuan_dir.get(room, 0)
                 fshl_var = FangShengHaiLong_dir.get(room, 0)
                 yz_var = YuanZhiSuJinFuChanWu_dir.get(room, 0)
+                zdhb_var=ZiDongHua_Beta_dir.get(room, 0)
+                zdha_var=ZiDongHua_Alpha_dir.get(room, 0)
                 # 2. 计算“其他干员及设施提供的有效加成总量”
                 # 注意：E[room] 里包含了基础的 100%，我们需要减去它来获得“纯加成”
                 Target_Bonus_Var = model.NewIntVar(-500, 1500, f'WaaiFu_Target_Bonus_{room}')
-                model.Add(Target_Bonus_Var == E[room] - 100 - zsn_var - fshl_var - yz_var)
+                model.Add(Target_Bonus_Var == E[room] - 100 - zsn_var - fshl_var - yz_var-zdhb_var-zdha_var)
                 # 3. 过滤负数效率（如果房间里塞满减效率的干员，总加成可能是负数，这会导致除法报错或逻辑混乱）
                 # 这里强制把负数抹平为 0
                 NN_Target = model.NewIntVar(0, 1500, f'WaaiFu_NN_Target_{room}')
@@ -889,6 +1068,23 @@ def run_optimization(people_dir):
                 model.Add(E_temp_WaaiFu == E[room] + WaaiFu_Actual_Bonus)
                 # 更新字典（只修改指针，不修改底层对象，完美防污染）
                 E[room] = E_temp_WaaiFu
+    #流程优化：冬时
+    if people_dir['Снегурочка']['elite']==True:
+        for room in rooms:
+            if 'manufacture' in room:
+                DongShi_count=0
+                for op in owned_people:
+                    DongShi_count+=X[op][room]
+                LiuChengYouHua_bonus=model.NewIntVar(0,30,f'LiuChengYouHua_bonus_{room}')
+                model.Add(LiuChengYouHua_bonus==10*DongShi_count).OnlyEnforceIf(X['Снегурочка'][room])
+                model.Add(LiuChengYouHua_bonus==0).OnlyEnforceIf(X['Снегурочка'][room].Not())
+                Normal_bonus=E[room]-100-ZaiShengNengYuan_dir[room]-FangShengHaiLong_dir[room]-YuanZhiSuJinFuChanWu_dir[room]-ZiDongHua_Beta_dir[room]-ZiDongHua_Alpha_dir[room]
+                Z_LiuChengYouHua=model.NewIntVar(0,2000,f'Z_LiuChengYouHua_{room}')
+                model.Add(Z_LiuChengYouHua==Normal_bonus).OnlyEnforceIf(X['Снегурочка'][room])
+                model.Add(Z_LiuChengYouHua==0).OnlyEnforceIf(X['Снегурочка'][room].Not())
+                E[room]-=Z_LiuChengYouHua
+                E[room]+=LiuChengYouHua_bonus
+                C[room]+=5*X['Снегурочка'][room]
     ##独立乘区技能
     #裁缝αβ--α：巫恋、嘉辛塔，β：明椒
     Tailor_Alpha_ops = ['Shamare', 'Jacinta']
